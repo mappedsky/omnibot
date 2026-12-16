@@ -3,15 +3,19 @@ import gevent.monkey
 
 gevent.monkey.patch_all()
 
-from flask_script import Manager  # noqa:E402
+import click  # noqa:E402
 
-from omnibot.app import app  # noqa:E402
-from omnibot.scripts.utils import CreateSQSQueue  # noqa:E402
-from omnibot.scripts.omniredis import PurgeRedis  # noqa:E402
+from omnibot.scripts.utils import create_sqs_queue  # noqa:E402
+from omnibot.scripts.omniredis import purge_redis  # noqa:E402
 
-manager = Manager(app)
-manager.add_command("create-queues", CreateSQSQueue)
-manager.add_command("purge-redis", PurgeRedis)
+
+@click.group()
+def cli():
+    pass
+
+
+cli.add_command(create_sqs_queue, name="create-queues")
+cli.add_command(purge_redis, name="purge-redis")
 
 if __name__ == "__main__":
-    manager.run()
+    cli()

@@ -13,19 +13,13 @@ python-json-logger==0.1.11
 # Flask service framework
 # License: BSD
 # Upstream url: http://github.com/mitsuhiko/flask/
-Flask>=1.0,<2.0
-
-# Scripting support for Flask
-# TODO: deprecated, replace with standard Flask scripting.
-# License: BSD
-# Upstream url: http://github.com/techniq/flask-script
-Flask-Script==2.0.5
+Flask>=3.0.3,<4.0
 
 # Dispatching system for parties to subscribe to events
 # Supports per-endpoint timing in flask
 # License: MIT
 # Upstream url: https://pypi.python.org/pypi/blinker
-blinker==1.4
+blinker>=1.6.2
 
 # A wrapper around gunicorn to handle graceful restarts correctly
 # License: BSD
